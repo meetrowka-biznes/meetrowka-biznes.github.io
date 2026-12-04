@@ -33,7 +33,9 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:400;color:var(--head);line-heig
 section{padding:var(--gap) 0}
 
 /* HEADER */
-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+header.hide{transform:translateY(-101%)}
+header.float{box-shadow:0 6px 18px rgba(14,30,49,.10)}
 .hbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad);max-width:1440px;margin:0 auto}
 .lockup{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1}
 .lockup img{height:30px;width:auto;display:block;flex:none}
@@ -526,9 +528,9 @@ html,body{overflow-x:clip}
 /* === Realizacje – uzupełnić z LinkedIn: img (ścieżka w img/), rok, tytuł, firma, opis 1–2 zdania === */
 const projects=[
   {img:'',year:'2026 – dziś',title:'Blok gazowo-parowy CCGT Gdańsk',firm:'Antea Group Poland · inspektor nadzoru inwestorskiego',desc:'Budowa bloku gazowo-parowego o mocy ok. 600 MWe w Gdańsku wraz z infrastrukturą techniczną.'},
-  {img:'img/gal-echo-2.jpg',year:'2023 – 2026',title:'Stocznia – Resi4Rent, Gdańsk',firm:'Echo Investment · koordynator budowy / nadzór inwestorski',desc:'Zespół dwóch budynków pod klucz – usługi i mieszkania na wynajem, PUM ok. 20&nbsp;000&nbsp;m², ul. Nowomiejska. Start budowy – roboty fundamentowe.'},
+  {img:'img/gal-echo-2.jpg',year:'2023 – 2026',title:'Stocznia – Resi4Rent, Gdańsk',firm:'Echo Investment · koordynator budowy / nadzór inwestorski',desc:'Zespół dwóch budynków pod klucz – usługi i mieszkania na wynajem, PUM ok. 20 000 m², ul. Nowomiejska. Start budowy – roboty fundamentowe.'},
   {img:'img/gal-echo-3.jpg',year:'2023 – 2026',title:'Resi4Rent – konstrukcja żelbetowa',firm:'Echo Investment',desc:'Wznoszenie konstrukcji żelbetowej w sąsiedztwie Europejskiego Centrum Solidarności.'},
-  {img:'img/gal-pern.jpg',year:'2021 – 2022',title:'Zbiornik paliw 32&nbsp;000&nbsp;m³, Dębogórze',firm:'Mostostal Warszawa dla PERN S.A. · kierownik budowy',desc:'Zbiornik magazynowy produktów naftowych wraz z infrastrukturą. Budowa zakończona przed terminem, z prawomocnym pozwoleniem na użytkowanie.'},
+  {img:'img/gal-pern.jpg',year:'2021 – 2022',title:'Zbiornik paliw 32 000 m³, Dębogórze',firm:'Mostostal Warszawa dla PERN S.A. · kierownik budowy',desc:'Zbiornik magazynowy produktów naftowych wraz z infrastrukturą. Budowa zakończona przed terminem, z prawomocnym pozwoleniem na użytkowanie.'},
   {img:'img/gal-zeran.jpg',year:'2018 – 2019',title:'EC Żerań – blok gazowo-parowy 490 MWe',firm:'Polimex-Mostostal · kierownik robót',desc:'Dostawa i montaż bloku gazowo-parowego wraz z systemami pomocniczymi. Wartość 1,6 mld zł.'},
   {img:'img/linkedin/li-11-ostre.jpg',year:'2014 – 2017',title:'Elektrownia Kozienice – blok 1075 MWe',firm:'Polimex-Mostostal · specjalista ds. kontroli jakości',desc:'Budowa nadkrytycznego bloku węglowego. Wartość 6,4 mld zł. Na zdjęciu – kontrola jakości we wnętrzu chłodni kominowej.'},
   {img:'img/linkedin/li-15-ostre.jpg',year:'2013',title:'Kozienice – fundamenty instalacji odsiarczania',firm:'Kierownik robót budowlanych',desc:'Fundamenty obiektów instalacji odsiarczania spalin bloku 1075 MWe.'}
@@ -569,6 +571,15 @@ function setLang(l){
 }
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 setLang('pl');
+
+/* pasek na telefonie: chowa się przy przewijaniu w dół, wysuwa przy przewijaniu w górę */
+(()=>{const h=document.querySelector('header'),mq=matchMedia('(max-width:980px)');let last=scrollY,tick=false;
+  addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY,d=y-last;
+    if(!mq.matches||y<80){h.classList.remove('hide')}
+    else if(d>6){h.classList.add('hide')}
+    else if(d<-6){h.classList.remove('hide')}
+    h.classList.toggle('float',y>80&&mq.matches);
+    if(Math.abs(d)>6)last=y;tick=false})},{passive:true});})();
 
 document.getElementById('f').onsubmit=e=>{
   e.preventDefault();const f=e.target;
