@@ -240,6 +240,10 @@ img + .ph{display:none}
 form{display:grid;gap:14px;max-width:560px}
 form h3{font-size:28px}
 form .hint{color:var(--muted);margin-bottom:6px}
+form{position:relative}
+.fmsg{margin:12px 0 0;font-size:14.5px;line-height:1.5}.fmsg:empty{display:none}
+.fmsg.ok{color:#1a7f45;font-weight:600}.fmsg.err{color:#b3261e}.fmsg a{text-decoration:underline}
+form button[disabled]{opacity:.7;cursor:wait}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{font-size:12.5px;font-weight:600;color:var(--head);display:grid;gap:6px}
 input,textarea{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:13px 14px;background:var(--light);color:var(--text);outline:none;transition:.2s}
@@ -516,7 +520,9 @@ html,body{overflow-x:clip}
         <label><span data-pl="Telefon" data-en="Phone"></span><input name="t"></label>
       </div>
       <label><span data-pl="Wiadomość" data-en="Message"></span><textarea name="m" data-ph-pl="np. Potrzebujemy inspektora nadzoru dla hali 3 000 m², start w marcu." data-ph-en="e.g. We need a site inspector for a 3,000 m² hall, starting in March."></textarea></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="btn primary" type="submit" data-pl="Wyślij wiadomość" data-en="Send message"></button>
+      <p class="fmsg" id="fmsg" role="status"></p>
     </form>
   </div>
 </section>
@@ -596,10 +602,22 @@ setLang('pl');
   h.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
   document.addEventListener('click',e=>{if(!h.contains(e.target))setMenu(false)});})();
 
-document.getElementById('f').onsubmit=e=>{
-  e.preventDefault();const f=e.target;
-  const body=`${f.m.value}\n\n— ${f.n.value}${f.c.value?', '+f.c.value:''}\n${f.e.value} ${f.t.value}`;
-  location.href='mailto:biznes.meetrowka@gmail.com?subject='+encodeURIComponent('Zapytanie ze strony – '+(f.c.value||f.n.value))+'&body='+encodeURIComponent(body);
+/* formularz – wysyłka prosto na biznes.meetrowka@gmail.com (FormSubmit) */
+document.getElementById('f').onsubmit=async e=>{
+  e.preventDefault();const f=e.target,btn=f.querySelector('button[type=submit]'),msg=document.getElementById('fmsg');
+  const en=document.documentElement.lang==='en';
+  if(f._honey.value)return;
+  btn.disabled=true;const old=btn.innerHTML;btn.innerHTML=en?'Sending…':'Wysyłanie…';msg.className='fmsg';msg.textContent='';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/biznes.meetrowka@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({'Imię i nazwisko':f.n.value,'Firma':f.c.value,email:f.e.value,'Telefon':f.t.value,'Wiadomość':f.m.value,
+        _subject:'Zapytanie ze strony – '+(f.c.value||f.n.value),_template:'table',_captcha:'false'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||r.status);
+    f.reset();msg.className='fmsg ok';msg.textContent=en?'Thank you! Your message has been sent – I will reply within 24 hours.':'Dziękuję! Wiadomość wysłana – odpowiem w ciągu 24 godzin.';
+  }catch(err){
+    msg.className='fmsg err';msg.innerHTML=en?'Sending failed. Please call <a href="tel:+48506294820">506 294 820</a> or write to <a href="mailto:biznes.meetrowka@gmail.com">biznes.meetrowka@gmail.com</a>.':'Nie udało się wysłać. Zadzwoń: <a href="tel:+48506294820">506 294 820</a> lub napisz: <a href="mailto:biznes.meetrowka@gmail.com">biznes.meetrowka@gmail.com</a>.';
+  }finally{btn.disabled=false;btn.innerHTML=old}
 };
 </script>
 </body>
