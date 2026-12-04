@@ -177,7 +177,7 @@ img + .ph{display:none}
 .title-pre{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:500;margin-bottom:-2px}
 .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 8px}
 .pillar{background:#fff;border-radius:10px;padding:14px 8px;text-align:center;font-size:13px;font-weight:600;color:var(--navy);border:1px solid var(--line)}
-.pillar svg{width:24px;height:24px;margin:0 auto 6px;color:var(--blue)}
+.pillar svg{display:block;width:24px;height:24px;margin:0 auto 6px;color:var(--blue)}
 
 .ladder-wrap{margin-top:90px}
 
@@ -271,7 +271,26 @@ footer a.u{text-decoration:underline;text-underline-offset:3px}
   .hright .tile.mail{display:none}
   .step{padding-left:132px}.step:after{width:24px}
   .portrait{width:260px;height:260px}
+  /* TELEFON – nagłówek */
+  .lockup img{height:23px}
+  .lockup .sub{font-size:6.33px}
+  .hright{gap:6px}
+  .phone-big,.tile,.lang{height:34px}.tile{width:34px}
+  .lang button{padding:0 9px;font-size:11.5px}
+  /* kafelki pod banerem – pod zdjęciem, nie na nim */
+  .banner{flex-direction:column;align-items:stretch;min-height:0}
+  .banner-in{padding:56px var(--pad) 36px}
+  .banner-stats{position:relative;padding:0;margin:0}
+  .banner-stats div{flex:1 1 0;flex-direction:column;gap:2px;padding:12px 6px;text-align:center;border-radius:0!important}
+  .banner-stats b{font-size:21px}.banner-stats span{font-size:11px;max-width:none}
+  /* kontakt i formularz */
+  .contact>*{min-width:0}
+  .f2{grid-template-columns:1fr}
+  .cline{overflow-wrap:anywhere}
+  .bignum{font-size:19px;height:50px;padding-right:20px}.bignum .ic{width:36px;height:36px}
+  .quote{padding:10px 58px}.quote p{font-size:16px}
 }
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -409,8 +428,8 @@ footer a.u{text-decoration:underline;text-underline-offset:3px}
         <span class="rail a"></span><span class="rail b"></span>
         <span class="tag-top" data-pl="↑ dziś" data-en="↑ today"></span>
         <div class="step top"><i class="n"></i><div><div class="yr" data-pl="2026 – dziś" data-en="2026 – today"></div><h4 data-pl="Blok gazowo-parowy CCGT Gdańsk, ok. 600 MWe" data-en="CCGT Gdańsk combined-cycle unit, approx. 600 MWe"></h4><p data-pl="Inspektor nadzoru inwestorskiego · Antea Group Poland" data-en="Investor's site inspector · Antea Group Poland"></p></div></div>
-        <div class="step"><i class="n"></i><div><div class="yr">2023 – 2026</div><h4 data-pl="Stocznia – Resi4Rent, Gdańsk · PUM ok. 20 000 m²" data-en="Stocznia – Resi4Rent, Gdańsk · approx. 20,000 m²"></h4><p data-pl="Koordynator budowy / nadzór inwestorski · Echo Investment" data-en="Construction coordinator / investor supervision · Echo Investment"></p></div></div>
-        <div class="step"><i class="n"></i><div><div class="yr">2021 – 2022</div><h4 data-pl="Zbiornik paliw 32 000 m³, Baza PERN Dębogórze" data-en="32,000 m³ fuel tank, PERN Dębogórze"></h4><p data-pl="Kierownik budowy · Mostostal Warszawa · oddany przed terminem" data-en="Construction manager · Mostostal Warszawa · handed over ahead of schedule"></p></div></div>
+        <div class="step"><i class="n"></i><div><div class="yr">2023 – 2026</div><h4 data-pl="Stocznia – Resi4Rent, Gdańsk · PUM ok. 20&nbsp;000&nbsp;m²" data-en="Stocznia – Resi4Rent, Gdańsk · approx. 20,000 m²"></h4><p data-pl="Koordynator budowy / nadzór inwestorski · Echo Investment" data-en="Construction coordinator / investor supervision · Echo Investment"></p></div></div>
+        <div class="step"><i class="n"></i><div><div class="yr">2021 – 2022</div><h4 data-pl="Zbiornik paliw 32&nbsp;000&nbsp;m³, Baza PERN Dębogórze" data-en="32,000 m³ fuel tank, PERN Dębogórze"></h4><p data-pl="Kierownik budowy · Mostostal Warszawa · oddany przed terminem" data-en="Construction manager · Mostostal Warszawa · handed over ahead of schedule"></p></div></div>
         <div class="step"><i class="n"></i><div><div class="yr">2019 – 2021</div><h4 data-pl="Stacja 110/15 kV Towarowa, Poznań – dla ENEA" data-en="110/15 kV Towarowa substation, Poznań – for ENEA"></h4><p data-pl="Kierownik budowy · Valard Construction · zaprojektuj i wybuduj" data-en="Construction manager · Valard Construction · design & build"></p></div></div>
         <div class="step"><i class="n"></i><div><div class="yr">2018 – 2019</div><h4 data-pl="EC Żerań – blok gazowo-parowy 490 MWe" data-en="Żerań CHP – 490 MWe combined-cycle unit"></h4><p data-pl="Kierownik robót · Polimex-Mostostal" data-en="Works manager · Polimex-Mostostal"></p></div></div>
         <div class="step"><i class="n"></i><div><div class="yr">2017 – 2018</div><h4 data-pl="Elektrownia Opole – bloki 5 i 6 (2 × 900 MWe)" data-en="Opole Power Plant – units 5 & 6 (2 × 900 MWe)"></h4><p data-pl="Kierownik robót · Polimex-Mostostal" data-en="Works manager · Polimex-Mostostal"></p></div></div>
@@ -505,9 +524,9 @@ footer a.u{text-decoration:underline;text-underline-offset:3px}
 /* === Realizacje – uzupełnić z LinkedIn: img (ścieżka w img/), rok, tytuł, firma, opis 1–2 zdania === */
 const projects=[
   {img:'',year:'2026 – dziś',title:'Blok gazowo-parowy CCGT Gdańsk',firm:'Antea Group Poland · inspektor nadzoru inwestorskiego',desc:'Budowa bloku gazowo-parowego o mocy ok. 600 MWe w Gdańsku wraz z infrastrukturą techniczną.'},
-  {img:'img/linkedin/li-02.jpg',year:'2023 – 2026',title:'Stocznia – Resi4Rent, Gdańsk',firm:'Echo Investment · koordynator budowy / nadzór inwestorski',desc:'Zespół dwóch budynków pod klucz – usługi i mieszkania na wynajem, PUM ok. 20 000 m², ul. Nowomiejska.'},
+  {img:'img/linkedin/li-02.jpg',year:'2023 – 2026',title:'Stocznia – Resi4Rent, Gdańsk',firm:'Echo Investment · koordynator budowy / nadzór inwestorski',desc:'Zespół dwóch budynków pod klucz – usługi i mieszkania na wynajem, PUM ok. 20&nbsp;000&nbsp;m², ul. Nowomiejska.'},
   {img:'img/linkedin/li-03.jpg',year:'2023 – 2026',title:'Resi4Rent – konstrukcja żelbetowa',firm:'Echo Investment',desc:'Etap realizacji konstrukcji żelbetowej budynków.'},
-  {img:'img/linkedin/li-06.jpg',year:'2021 – 2022',title:'Zbiornik paliw 32 000 m³, Dębogórze',firm:'Mostostal Warszawa dla PERN S.A. · kierownik budowy',desc:'Zbiornik magazynowy produktów naftowych wraz z infrastrukturą. Budowa zakończona przed terminem, z prawomocnym pozwoleniem na użytkowanie.'},
+  {img:'img/linkedin/li-06.jpg',year:'2021 – 2022',title:'Zbiornik paliw 32&nbsp;000&nbsp;m³, Dębogórze',firm:'Mostostal Warszawa dla PERN S.A. · kierownik budowy',desc:'Zbiornik magazynowy produktów naftowych wraz z infrastrukturą. Budowa zakończona przed terminem, z prawomocnym pozwoleniem na użytkowanie.'},
   {img:'img/linkedin/li-05-kadr.jpg',year:'2021 – 2022',title:'Zbiornik nr 14 – Baza Paliw nr 21',firm:'Mostostal Warszawa dla PERN S.A.',desc:'Uznanie za terminowe zakończenie budowy w formie medali.'},
   {img:'img/linkedin/li-07.jpg',year:'2018 – 2019',title:'EC Żerań – blok gazowo-parowy 490 MWe',firm:'Polimex-Mostostal · kierownik robót',desc:'Dostawa i montaż bloku gazowo-parowego wraz z systemami pomocniczymi. Wartość 1,6 mld zł.'},
   {img:'img/linkedin/li-09.jpg',year:'2018 – 2019',title:'EC Żerań – budynek maszynowni',firm:'Polimex-Mostostal',desc:'Nadzór nad budową obiektów przemysłowych w konstrukcji stalowej.'},
