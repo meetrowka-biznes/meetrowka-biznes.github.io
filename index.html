@@ -51,6 +51,8 @@ svg.i{width:18px;height:18px}
 .lang{display:flex;height:36px;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:12.5px;font-weight:600}
 .lang button{border:0;background:none;padding:0 13px;cursor:pointer;color:var(--muted);font:inherit}
 .lang button.on{background:var(--li);color:#fff}
+.tile.burger{display:none;background:#fff;cursor:pointer;padding:0;font:inherit}
+header.menu .tile.burger{background:var(--navy);color:#fff;border-color:var(--navy)}
 .tile.li{color:var(--li);border-color:#cfe0f3}.tile.li:hover{background:var(--li);color:#fff;border-color:var(--li)}
 
 /* HERO – box like meetrowka */
@@ -268,19 +270,25 @@ footer a.u{text-decoration:underline;text-underline-offset:3px}
   .mbox{grid-template-columns:1fr}
   .arr.l{left:4px}.arr.r{right:4px}
   .phone-big .t{display:none}.phone-big{padding:0 5px}
+  .tile.burger{display:grid}
+  header.menu .nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 10px 24px rgba(14,30,49,.12);padding:6px var(--pad) 12px;font-size:16px}
+  header.menu .nav a{padding:13px 0;border-bottom:1px solid var(--line)}header.menu .nav a:last-child{border-bottom:0}
 }
 @media (max-width:600px){
   .slide{flex-basis:88%}
   .f2,.pillars{grid-template-columns:1fr 1fr}
-  .hright .tile.mail{display:none}
   .step{padding-left:132px}.step:after{width:24px}
   .portrait{width:260px;height:260px}
   /* TELEFON – nagłówek */
-  .lockup img{height:23px}
-  .lockup .sub{font-size:6.33px}
-  .hright{gap:6px}
-  .phone-big,.tile,.lang{height:34px}.tile{width:34px}
-  .lang button{padding:0 9px;font-size:11.5px}
+  /* logo na środku u góry, pod nim rząd okrągłych ikon */
+  .hbar{flex-direction:column;gap:12px;padding:14px var(--pad) 12px}
+  .lockup{align-items:center}
+  .lockup img{height:30px}
+  .lockup .sub{font-size:8.25px}
+  .hright{gap:10px;justify-content:center;width:100%}
+  .phone-big,.tile,.lang{height:40px}.tile{width:40px}
+  .phone-big{width:40px;padding:0;justify-content:center}.phone-big .ic{width:40px;height:40px;background:none}
+  .lang button{padding:0 12px;font-size:12px}
   /* kafelki pod banerem – pod zdjęciem, nie na nim */
   .banner{flex-direction:column;align-items:stretch;min-height:0}
   .banner-in{padding:56px var(--pad) 36px}
@@ -308,6 +316,7 @@ html,body{overflow-x:clip}
     </a>
     <nav class="nav"><a href="#uslugi" data-pl="Usługi" data-en="Services"></a><a href="#o-firmie" data-pl="O firmie" data-en="About us"></a><a href="#kontakt" data-pl="Kontakt" data-en="Contact"></a></nav>
     <div class="hright">
+      <button class="tile burger" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <a class="phone-big" href="tel:+48506294820"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="t">506 294 820</span></a>
       <a class="tile li" href="https://www.linkedin.com/in/lukasz-wilkowski/" target="_blank" rel="noopener" title="LinkedIn"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
       <a class="tile mail" href="mailto:biznes.meetrowka@gmail.com" title="E-mail"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
@@ -576,10 +585,16 @@ setLang('pl');
 (()=>{const h=document.querySelector('header'),mq=matchMedia('(max-width:980px)');let last=scrollY,tick=false;
   addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY,d=y-last;
     if(!mq.matches||y<80){h.classList.remove('hide')}
-    else if(d>6){h.classList.add('hide')}
+    else if(d>6&&!h.classList.contains('menu')){h.classList.add('hide')}
     else if(d<-6){h.classList.remove('hide')}
     h.classList.toggle('float',y>80&&mq.matches);
-    if(Math.abs(d)>6)last=y;tick=false})},{passive:true});})();
+    if(Math.abs(d)>6)last=y;tick=false})},{passive:true});
+  /* menu (burger) */
+  const b=h.querySelector('.burger');
+  const setMenu=on=>{h.classList.toggle('menu',on);b.setAttribute('aria-expanded',on)};
+  b.onclick=()=>setMenu(!h.classList.contains('menu'));
+  h.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  document.addEventListener('click',e=>{if(!h.contains(e.target))setMenu(false)});})();
 
 document.getElementById('f').onsubmit=e=>{
   e.preventDefault();const f=e.target;
