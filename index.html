@@ -45,8 +45,8 @@ header.float{box-shadow:0 6px 18px rgba(14,30,49,.10)}
 /* logo – wariant 3: cienki dopisek z kreską, na szerokość słowa (proporcje z logo.html: img 40px / font 11px) */
 .lockup .sub{display:block;margin-top:.62em;padding-top:.62em;border-top:1px solid var(--blue);font-family:var(--sans);font-size:8.25px;font-weight:500;letter-spacing:.32516em;margin-right:-.32516em;width:25.5524em;text-transform:uppercase;color:var(--blue);white-space:nowrap}
 .hright{display:flex;align-items:center;gap:10px}
-.phone-big{display:flex;align-items:center;gap:8px;height:36px;background:var(--green);color:#fff;padding:0 16px 0 5px;border-radius:999px;font-weight:600;font-size:14.5px;letter-spacing:.04em;transition:.2s}
-.phone-big:hover{background:#12332a}
+.phone-big{display:flex;align-items:center;gap:8px;height:36px;background:var(--li);color:#fff;padding:0 16px 0 5px;border-radius:999px;font-weight:600;font-size:14.5px;letter-spacing:.04em;transition:.2s}
+.phone-big:hover{background:#084f96}
 .phone-big .ic{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center}
 .tile{width:36px;height:36px;border-radius:50%;border:1px solid #cfe0f3;display:grid;place-items:center;color:var(--li);transition:.2s}
 .tile:hover{background:var(--li);color:#fff;border-color:var(--li)}
@@ -263,6 +263,7 @@ footer .lockup .sub{color:#9CC2EC;border-color:#9CC2EC}
 footer .tiles{display:flex;gap:10px}
 footer .tile{border-color:rgba(255,255,255,.25);color:#fff}
 footer .tile:hover{background:#fff;color:var(--navy)}
+footer .tile.tel{background:var(--li);border-color:var(--li);color:#fff}footer .tile.tel:hover{background:#084f96;border-color:#084f96;color:#fff}
 footer .fbot{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 footer .fbot a.u{color:rgba(255,255,255,.8)}
 footer .fbot{align-items:flex-end}footer .sis-btn{margin-left:auto;display:inline-flex;align-items:center;gap:14px;padding:8px 20px 8px 26px;border-radius:999px;background:#731330;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:.25s var(--ease)}footer .sis-btn .t{display:flex;flex-direction:column;line-height:1.25}footer .sis-btn b{font-weight:600;font-size:14px}footer .sis-btn small{font-size:11.5px;letter-spacing:.04em;color:#EBC9D1}footer .sis-btn i{font-style:normal;font-size:16px;transition:.25s}footer .sis-btn:hover{background:#8C1A3D}footer .sis-btn:hover i{transform:translateX(3px)}
@@ -537,7 +538,7 @@ html,body{overflow-x:clip}
     <div class="tiles">
       <a class="tile li" href="https://www.linkedin.com/in/lukasz-wilkowski/" target="_blank" rel="noopener" title="LinkedIn"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
       <a class="tile" href="mailto:biznes.meetrowka@gmail.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
-      <a class="tile" href="tel:+48506294820"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      <a class="tile tel" href="tel:+48506294820" title="506 294 820"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
     </div>
   </div>
   <div class="wrap fbot"><span>© 2026 MEETRÓWKA</span><a class="sis-btn" href="https://meetrowka.pl/" target="_blank" rel="noopener"><span class="t"><b data-pl="Odwiedź meetrowka.pl" data-en="Visit meetrowka.pl"></b><small data-pl="Dla klienta prywatnego" data-en="For private clients"></small></span><i>→</i></a></div>
