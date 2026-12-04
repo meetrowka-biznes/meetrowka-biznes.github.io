@@ -82,17 +82,17 @@ img + .ph{display:none}
 .nav a:hover:after{right:0}
 /* BANNER – powitanie */
 .banner{position:relative;min-height:min(78vh,720px);display:flex;align-items:center;overflow:hidden;color:#fff}
-.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
 .banner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,40,64,.92) 0%,rgba(19,40,64,.78) 38%,rgba(19,40,64,.15) 75%,rgba(19,40,64,0) 100%);z-index:1}
 .banner-in{position:relative;z-index:2;max-width:1440px;width:100%;margin:0 auto;padding:80px var(--pad) 140px}
 .banner-in>*{max-width:600px}
 .banner h1{color:#fff;font-size:clamp(34px,4.4vw,58px);margin-bottom:18px}
 .banner .lead{font-size:18px;color:rgba(255,255,255,.88);margin-bottom:30px}
 .eyebrow.light{color:#9CC2EC}.eyebrow.light:after{background:#9CC2EC}
-.btn.call{background:var(--green);color:#fff;font-weight:600}.btn.call:hover{background:#12332a}
+.btn.call{background:var(--green);color:#fff;font-weight:600;height:52px;padding:0 24px 0 7px;gap:12px;letter-spacing:.02em;box-shadow:inset 0 0 0 3px var(--green),inset 0 0 0 4px rgba(255,255,255,.75)}.btn.call:hover{background:#12332a;box-shadow:inset 0 0 0 3px #12332a,inset 0 0 0 4px #fff}.btn.call .ic{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center}.btn.call .ic svg{width:18px;height:18px}
 .btn.white{background:#fff;color:var(--navy);font-weight:600}
 .btn.white:hover{background:var(--blue-soft)}
-.btn.ghost-w{border:1px solid rgba(255,255,255,.7);color:#fff}
+.btn.ghost-w{height:52px;padding:0 24px;border:1px solid rgba(255,255,255,.7);color:#fff}
 .btn.ghost-w:hover{background:rgba(255,255,255,.12)}
 .banner-stats{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;justify-content:flex-start;gap:0;max-width:1440px;margin:0 auto;padding:0 var(--pad)}
 .banner-stats div{background:rgba(255,255,255,.96);color:var(--navy);padding:18px 28px;display:flex;align-items:center;gap:12px;border-right:1px solid var(--line)}
@@ -251,7 +251,7 @@ footer .tile{border-color:rgba(255,255,255,.25);color:#fff}
 footer .tile:hover{background:#fff;color:var(--navy)}
 footer .fbot{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 footer .fbot a.u{color:rgba(255,255,255,.8)}
-footer .fbot{align-items:flex-end}footer .sis-btn{margin-left:auto;display:inline-flex;align-items:center;gap:14px;padding:9px 18px 9px 20px;border-radius:12px;background:#731330;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:.25s var(--ease)}footer .sis-btn .t{display:flex;flex-direction:column;line-height:1.25}footer .sis-btn b{font-weight:600;font-size:14px}footer .sis-btn small{font-size:11.5px;letter-spacing:.04em;color:#EBC9D1}footer .sis-btn i{font-style:normal;font-size:16px;transition:.25s}footer .sis-btn:hover{background:#8C1A3D}footer .sis-btn:hover i{transform:translateX(3px)}
+footer .fbot{align-items:flex-end}footer .sis-btn{margin-left:auto;display:inline-flex;align-items:center;gap:14px;padding:8px 20px 8px 26px;border-radius:999px;background:#731330;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:.25s var(--ease)}footer .sis-btn .t{display:flex;flex-direction:column;line-height:1.25}footer .sis-btn b{font-weight:600;font-size:14px}footer .sis-btn small{font-size:11.5px;letter-spacing:.04em;color:#EBC9D1}footer .sis-btn i{font-style:normal;font-size:16px;transition:.25s}footer .sis-btn:hover{background:#8C1A3D}footer .sis-btn:hover i{transform:translateX(3px)}
 footer a.u{text-decoration:underline;text-underline-offset:3px}
 
 
@@ -313,12 +313,12 @@ html,body{overflow-x:clip}
 
 <!-- HERO – powitanie / wizytówka -->
 <div class="banner">
-  <img src="img/hero-baner-pern.jpg" alt="Rusztowania wewnątrz zbiornika paliw">
+  <img src="img/hero-baner.jpg" alt="">
   <div class="banner-in">
     <h1 data-pl="Techniczny partner Twojej inwestycji" data-en="A technical partner for your investment"></h1>
     <p class="lead" data-pl="Nadzór budowlany i przeglądy budynków dla firm, zarządców i inwestorów. Szybko, sprawnie i z jasnymi zasadami od pierwszej rozmowy." data-en="Construction supervision and building inspections for companies, property managers and investors. Fast, efficient, with clear terms from the first call."></p>
     <div class="btns">
-      <a class="btn call" href="tel:+48506294820" data-pl="Zadzwoń: 506 294 820" data-en="Call: +48 506 294 820"></a>
+      <a class="btn call" href="tel:+48506294820"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span data-pl="Zadzwoń: 506 294 820" data-en="Call: +48 506 294 820"></span></a>
       <a class="btn ghost-w" href="#uslugi" data-pl="Zobacz usługi ↓" data-en="See services ↓"></a>
     </div>
   </div>
@@ -347,8 +347,7 @@ html,body{overflow-x:clip}
     <div class="sec-head">
       <div class="eyebrow" data-pl="Usługi" data-en="Services"></div>
       <h2 data-pl="W czym możemy pomóc Twojej firmie?" data-en="How can we help your company?"></h2>
-      <p data-pl="Obiekty wielorodzinne, usługowe i przemysłowe." data-en="Residential, commercial and industrial buildings."></p>
-    </div>
+          </div>
   </div>
   <div style="max-width:1440px;margin:0 auto;padding:0 var(--pad)">
     <div class="chess" id="usluga-1">
