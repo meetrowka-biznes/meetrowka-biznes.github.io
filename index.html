@@ -288,7 +288,8 @@ footer a.u{text-decoration:underline;text-underline-offset:3px}
   .f2{grid-template-columns:1fr}
   .cline{overflow-wrap:anywhere}
   .bignum{font-size:19px;height:50px;padding-right:20px}.bignum .ic{width:36px;height:36px}
-  .quote{padding:10px 58px}.quote p{font-size:16px}
+  .quote{padding:10px 46px}.quote p{font-size:16px}
+  .arr{width:34px;height:34px;font-size:19px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 }
 html,body{overflow-x:clip}
 </style>
@@ -533,7 +534,7 @@ const projects=[
 const imgTag=p=>p.img?`<img src="${p.img}" alt="" style="object-position:${p.pos||'50% 50%'}" onerror="this.remove()">`:'';
 const ph='<div class="ph"><span>Zdjęcie wkrótce</span></div>';
 const gtrack=document.getElementById('gtrack');
-gtrack.innerHTML=projects.map((p,i)=>`<div class="slide" data-i="${i}"><div class="im" style="background:linear-gradient(135deg,${grads[i%3]})">${ph}${imgTag(p)}</div><div class="cap"><span>${p.year}</span><b>${p.title}</b><small>${p.firm}</small></div></div>`).join('');
+gtrack.innerHTML=projects.map((p,i)=>`<div class="slide" data-i="${i}"><div class="im" style="background:linear-gradient(135deg,${grads[i%3]})">${p.img?imgTag(p):ph}</div><div class="cap"><span>${p.year}</span><b>${p.title}</b><small>${p.firm}</small></div></div>`).join('');
 
 function carousel(root,autoMs){
   const t=root.querySelector('.track'),items=[...t.children],dots=root.querySelector('.dots');
@@ -554,7 +555,7 @@ carousel(document.getElementById('gcar'),3500);
 
 const modal=document.getElementById('modal');
 gtrack.onclick=e=>{const s=e.target.closest('.slide');if(!s)return;const p=projects[+s.dataset.i];
-  mimg.innerHTML=ph+imgTag(p);myr.textContent=p.year;mt.textContent=p.title;mfirm.textContent=p.firm;md.textContent=p.desc;modal.classList.add('on')};
+  mimg.innerHTML=p.img?imgTag(p):ph;myr.textContent=p.year;mt.textContent=p.title;mfirm.textContent=p.firm;md.textContent=p.desc;modal.classList.add('on')};
 modal.onclick=e=>{if(e.target===modal||e.target.classList.contains('x'))modal.classList.remove('on')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
 
