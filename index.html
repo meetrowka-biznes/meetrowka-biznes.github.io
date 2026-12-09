@@ -454,7 +454,7 @@ header .hright{order:3;margin-left:10px}
   header .phone-big{width:32px;height:32px;min-height:32px}header .phone-big .ic{width:32px;height:32px}header .phone-big .ic svg{width:15px;height:15px}
   header .tile.burger{width:24px;height:32px;margin:0;position:relative}header .tile.burger:after{content:"";position:absolute;inset:-6px -10px}
 }
-</style>
+/* menu: start i odstępy jak na meetrowka.pl (jej menu ma 579 px + 24 px do przycisku; u nas menu + PL/EN w tym samym obszarze) */ @media (min-width:1280px){   header .nav{flex:0 0 auto;width:calc(579px - 24px - 96px);justify-content:flex-start;gap:36px}   header .hlang{margin-left:0;width:96px}header .hlang button{flex:1;padding:0}   header .hright{margin-left:36px} } </style>
 </head>
 <body>
 
@@ -522,7 +522,7 @@ header .hright{order:3;margin-left:10px}
         <div class="svc-head"><div class="num">01</div><h3 data-pl="Inspektor nadzoru budowlanego" data-en="Construction site inspector"></h3></div>
         <p data-pl="Reprezentuję inwestora na budowie. Pilnuję jakości, zgodności z projektem i umową, terminów oraz kosztów – a zarząd dostaje krótkie, konkretne raporty." data-en="I represent the investor on site: quality, compliance with design and contract, schedule and costs – with short, concrete reports for management."></p>
         <ul>
-          <li data-pl="Szybka analiza umowy z wykonawcą" data-en="Quick review of the contractor agreement"></li>
+          <li data-pl="Szybka analiza zapisów kontraktowych" data-en="Quick review of contract terms"></li>
           <li data-pl="Kontrola jakości i odbiory robót" data-en="Quality control and works acceptance"></li>
           <li data-pl="Weryfikacja dokumentacji i rozliczeń" data-en="Documentation and invoice verification"></li>
           <li data-pl="Odbiór końcowy i nadzór nad usterkami" data-en="Final handover and defect follow-up"></li>
@@ -552,7 +552,7 @@ header .hright{order:3;margin-left:10px}
 <div class="band">
   <div class="row">
     <div class="it"><i>24h</i><span data-pl="odpowiedź na zapytanie" data-en="reply to enquiry"></span></div>
-    <div class="it"><i class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M12 22.5C9.5 19.6 4.8 14.2 4.8 9.6a7.2 7.2 0 0 1 14.4 0c0 4.6-4.7 10-7.2 12.9z"/><circle cx="12" cy="9.6" r="3.2"/></svg></i><span data-pl="<b>Trójmiasto i okolice</b>" data-en="<b>Tricity and surroundings</b>"></span></div>
+    <div class="it"><i class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 22.5C9.5 19.6 4.8 14.2 4.8 9.6a7.2 7.2 0 0 1 14.4 0c0 4.6-4.7 10-7.2 12.9z"/><circle cx="12" cy="9.6" r="3.2"/></svg></i><span data-pl="<b>Trójmiasto i okolice</b>" data-en="<b>Tricity and surroundings</b>"></span></div>
   </div>
 </div>
 
@@ -569,7 +569,7 @@ header .hright{order:3;margin-left:10px}
         <div class="title-pre">mgr inż.</div><h2>Łukasz Wilkowski</h2>
         <div class="role" data-pl="Inspektor nadzoru · Inżynier budownictwa z uprawnieniami konstrukcyjno-budowlanymi i drogowymi" data-en="Site inspector · Civil engineer licensed in structural/building and road engineering"></div>
         <p data-pl="Od ponad 13 lat pracuję na budowach – od elektrowni o mocy ponad 1000 MWe po budynki usługowo-mieszkalne. Wiem, że dla firmy liczy się nie tylko jakość, ale też terminy, budżet i spokój zarządu." data-en="For over 13 years I have worked on construction sites – from 1000+ MWe power plants to mixed-use buildings. I know that for a business it's not only about quality, but also deadlines, budget and peace of mind."></p>
-        <p data-pl="Działam szybko i dokładnie, a wszystko tłumaczę ludzkim językiem. Umowę przeanalizuję od ręki, warunki współpracy ustalimy jasno od pierwszej rozmowy." data-en="I work fast and precisely and explain everything in plain language. I review contracts right away and agree clear terms from the first call."></p>
+        <p data-pl="Działam szybko i dokładnie, a wszystko tłumaczę ludzkim językiem. Warunki współpracy ustalimy jasno już przy pierwszej rozmowie. Gdy liczy się czas, zapisy kontraktowe i dokumentację projektową przeanalizuję od ręki – także wieczorem – tak, by już następnego dnia reprezentować Cię na budowie i na naradzie, a formalności dopinamy równolegle." data-en="I work fast and precisely and explain everything in plain language. We agree clear terms of cooperation in the very first call. When time matters, I review the contract terms and design documentation right away – in the evening too – so I can represent you on site and at the progress meeting the very next day, with the paperwork finalised in parallel."></p>
         <p class="firm-note" data-pl="MEETRÓWKA to nasza rodzinna firma." data-en="MEETRÓWKA is our family business."></p>
         <div class="pillars">
           <div class="pillar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 20h20M5 20V9l7-5 7 5v11"/></svg><span data-pl="Doświadczenie" data-en="Experience"></span></div>
@@ -588,7 +588,7 @@ header .hright{order:3;margin-left:10px}
       <!-- OŚ CZASU – jedna linia w kolorach marki, wszystkie opisy po prawej -->
       <ol class="tl">
         <li class="tl-end top"><span data-pl="Dziś" data-en="Today"></span></li>
-        <li class="tl-it now"><i class="dot"></i><div class="tl-card"><div class="tl-meta"><span class="yr" data-pl="2026 – dziś" data-en="2026 – today"></span><span class="len" data-pl="obecnie" data-en="current"></span></div><h4 data-pl="Rafineria Gdańska" data-en="Gdańsk Refinery"></h4><p data-pl="Inspektor nadzoru inwestorskiego · Wiertconsulting sp. z o.o." data-en="Investor&#39;s site inspector · Wiertconsulting sp. z o.o."></p></div></li>
+        <li class="tl-it now"><i class="dot"></i><div class="tl-card"><div class="tl-meta"><span class="yr" data-pl="2026 – dziś" data-en="2026 – today"></span><span class="len" data-pl="obecnie" data-en="current"></span></div><h4 data-pl="Rafineria Gdańska sp. z o.o. – Grupa ORLEN" data-en="Gdańsk Refinery (Rafineria Gdańska sp. z o.o.) – ORLEN Group"></h4><p data-pl="Inspektor nadzoru inwestorskiego · Wiertconsulting sp. z o.o." data-en="Investor&#39;s site inspector · Wiertconsulting sp. z o.o."></p></div></li>
         <li class="tl-it now"><i class="dot"></i><div class="tl-card"><div class="tl-meta"><span class="yr" data-pl="2026 – dziś" data-en="2026 – today"></span><span class="len" data-pl="obecnie" data-en="current"></span></div><h4 data-pl="Blok gazowo-parowy CCGT Gdańsk, ok. 600&nbsp;MWe" data-en="CCGT Gdańsk combined-cycle unit, approx. 600 MWe"></h4><p data-pl="Inspektor nadzoru inwestorskiego · Antea Group Poland" data-en="Investor's site inspector · Antea Group Poland"></p></div></li>
         <li class="tl-it"><i class="dot"></i><div class="tl-card"><div class="tl-meta"><span class="yr">2023 – 2026</span><span class="len" data-pl="3 lata" data-en="3 years"></span></div><h4 data-pl="Mieszkania PRS dla Resi4Rent, Gdańsk Stocznia · PUM ok. 20&nbsp;000&nbsp;m²" data-en="PRS apartments for Resi4Rent, Gdańsk Stocznia · approx. 20,000 m²"></h4><p data-pl="Nadzór inwestorski / koordynacja budowy · Echo Investment" data-en="Investor supervision / construction coordination · Echo Investment"></p></div></li>
         <li class="tl-it"><i class="dot"></i><div class="tl-card"><div class="tl-meta"><span class="yr">2021 – 2022</span><span class="len" data-pl="1 rok" data-en="1 year"></span></div><h4 data-pl="Zbiornik paliw 32&nbsp;000&nbsp;m³, Baza PERN Dębogórze" data-en="32,000 m³ fuel tank, PERN Dębogórze"></h4><p data-pl="Kierownik budowy · Mostostal Warszawa" data-en="Construction manager · Mostostal Warszawa"></p></div></li>
