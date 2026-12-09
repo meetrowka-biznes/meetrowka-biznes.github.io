@@ -462,6 +462,16 @@ label .opt{font-weight:400;color:var(--muted)}
 .foot .sis-btn{animation:serce 2.2s ease-in-out infinite;transform-origin:center}
 .foot .sis-btn:hover{animation-play-state:paused}
 @media (prefers-reduced-motion:reduce){.foot .sis-btn{animation:none}}
+/* oś czasu: domyślnie tylko obecne funkcje, reszta po rozwinięciu */
+.tl.zwin .tl-it:not(.now),.tl.zwin .tl-end.bot{display:none}
+.tl.zwin{padding-bottom:4px}
+.tl.otw .tl-it:not(.now),.tl.otw .tl-end.bot{animation:tlin .45s var(--ease) both}
+@keyframes tlin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tl-more-wrap{text-align:center;margin-top:18px}
+.tl-more{display:inline-flex;align-items:center;gap:10px;font:inherit;font-size:14px;font-weight:600;color:var(--blue);background:#fff;border:1.5px solid #cfe0f3;border-radius:999px;padding:11px 22px;cursor:pointer;transition:.25s var(--ease)}
+.tl-more:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.tl-more svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.tl-more[aria-expanded=true] svg{transform:rotate(180deg)}
 </style>
 </head>
 <body>
@@ -595,7 +605,7 @@ label .opt{font-weight:400;color:var(--muted)}
         <h2 data-pl="13 lat na największych budowach" data-en="13 years on major construction sites"></h2>
       </div>
       <!-- OŚ CZASU – jedna linia w kolorach marki, wszystkie opisy po prawej -->
-      <ol class="tl">
+      <ol class="tl zwin" id="tl">
         <li class="tl-end top"><span data-pl="Dziś" data-en="Today"></span></li>
         <li class="tl-it now"><i class="dot"></i><div class="tl-card"><div class="tl-meta"><span class="yr" data-pl="2026 – dziś" data-en="2026 – today"></span><span class="len" data-pl="obecnie" data-en="current"></span></div><h4 data-pl="Rafineria Gdańska, Grupa ORLEN" data-en="Gdańsk Refinery, ORLEN Group"></h4><p data-pl="Inspektor nadzoru inwestorskiego · Wiertconsulting sp. z o.o." data-en="Investor&#39;s site inspector · Wiertconsulting sp. z o.o."></p></div></li>
         <li class="tl-it now"><i class="dot"></i><div class="tl-card"><div class="tl-meta"><span class="yr" data-pl="2026 – dziś" data-en="2026 – today"></span><span class="len" data-pl="obecnie" data-en="current"></span></div><h4 data-pl="Blok gazowo-parowy CCGT Gdańsk, ok. 600&nbsp;MWe" data-en="CCGT Gdańsk combined-cycle unit, approx. 600 MWe"></h4><p data-pl="Inspektor nadzoru inwestorskiego · Antea Group Poland" data-en="Investor's site inspector · Antea Group Poland"></p></div></li>
@@ -607,6 +617,7 @@ label .opt{font-weight:400;color:var(--muted)}
         <li class="tl-it"><i class="dot"></i><div class="tl-card"><div class="tl-meta"><span class="yr">2013 – 2017</span><span class="len" data-pl="4 lata" data-en="4 years"></span></div><h4 data-pl="Elektrownia Kozienice, blok 1075&nbsp;MWe" data-en="Kozienice Power Plant, 1075 MWe unit"></h4><p data-pl="Kontrola jakości i kierownik robót · Polimex-Mostostal" data-en="Quality control & works manager · Polimex-Mostostal"></p></div></li>
         <li class="tl-end bot"><span data-pl="Start · 2013" data-en="Start · 2013"></span></li>
       </ol>
+      <div class="tl-more-wrap"><button type="button" class="tl-more" id="tlMore" aria-expanded="false" aria-controls="tl"><span data-pl="Pokaż wcześniejsze doświadczenie" data-en="Show earlier experience"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -781,6 +792,12 @@ document.getElementById('f').onsubmit=async e=>{
     msg.className='fmsg err';msg.innerHTML=en?'Sending failed. Please call <a href="tel:+48506294820">506 294 820</a> or write to <a href="mailto:biznes.meetrowka@gmail.com">biznes.meetrowka@gmail.com</a>.':'Nie udało się wysłać. Zadzwoń: <a href="tel:+48506294820">506 294 820</a> lub napisz: <a href="mailto:biznes.meetrowka@gmail.com">biznes.meetrowka@gmail.com</a>.';
   }finally{btn.disabled=false;btn.innerHTML=old}
 };
+/* oś czasu: rozwiń / zwiń wcześniejsze doświadczenie */
+(()=>{const ol=document.getElementById('tl'),b=document.getElementById('tlMore');if(!ol||!b)return;const s=b.querySelector('span');
+b.onclick=()=>{const open=ol.classList.contains('zwin');ol.classList.toggle('zwin',!open);ol.classList.toggle('otw',open);b.setAttribute('aria-expanded',open);
+s.setAttribute('data-pl',open?'Zwiń':'Pokaż wcześniejsze doświadczenie');s.setAttribute('data-en',open?'Show less':'Show earlier experience');
+s.innerHTML=s.getAttribute('data-'+(document.documentElement.lang==='en'?'en':'pl'));
+if(!open){const y=ol.getBoundingClientRect().top+scrollY-120;if(y<scrollY)scrollTo({top:y,behavior:'smooth'})}};})();
 </script>
 </body>
 </html>
