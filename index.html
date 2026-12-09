@@ -356,32 +356,47 @@ footer a.u{text-decoration:underline;text-underline-offset:3px}
 }
 html,body{overflow-x:clip}
 
-/* ===== NAGŁÓWEK ujednolicony z meetrowka.pl (logo: ten sam rozmiar i miejsce; menu: Inter 15px, odstępy 36px, po prawej) ===== */
+/* ===== NAGŁÓWEK 1:1 jak meetrowka.pl (ten sam plik logo, rozmiary, progi 1279/680 px) ===== */
 :root{--gut:clamp(20px,5vw,120px)}
-header .hbar{max-width:none;min-height:80px;height:80px;padding:0 var(--gut);gap:24px;align-items:center}
-header .lockup{align-self:flex-start;margin:27px 0 0 2px}
-header .lockup img{height:26.2px}
-header .lockup .sub{font-size:8px;letter-spacing:.25em;margin-right:0;width:182px;margin-top:5px;padding-top:5px}
-header .nav{margin-left:auto;gap:36px;font-size:15px;font-weight:400}
-header .hright{margin-left:12px}
-@media (max-width:980px){
-  header .hbar{height:72px;min-height:72px}
-  header .lockup{margin-top:25.6px}
+header{background:#fff;backdrop-filter:none}
+header .hbar{max-width:none;min-height:79px;height:79px;padding:0 var(--gut);gap:24px;align-items:center;flex-direction:row}
+header .lockup{position:relative;display:flex;align-self:center;margin:0;flex-shrink:0}
+header .lockup img{height:40px;width:auto;max-width:none}
+/* logo + podpis wyśrodkowane w pasku (plik logo ma przezroczysty margines u góry) */
+header .lockup{transform:translateY(-8.5px)}
+/* jak meetrowka.pl: na dużym ekranie pasek odjeżdża z treścią; poniżej 1280 px przyklejony u góry, chowa się przy przewijaniu w dół */
+header{position:relative}
+header .lockup .sub{position:absolute;left:2.3px;top:37px;margin:0;padding-top:4px;width:182px;font-size:8px;letter-spacing:.25em;margin-right:0;white-space:nowrap}
+header .hlang{margin-left:auto;height:36px;flex-shrink:0}
+header .nav{margin-left:36px;gap:36px;font-size:15px;font-weight:400}
+header .hright{margin-left:36px;gap:8px}
+/* telefon = wielkość przycisku „Umów kawę” (130×42, Inter 14/500) */
+header .phone-big{width:130px;justify-content:center;height:42px;min-height:42px;padding:0;border:1.5px solid var(--green);box-sizing:border-box;font-size:14px;font-weight:500;letter-spacing:.01em;white-space:nowrap}
+header .phone-big .ic{display:none}
+header .phone-big .t{display:inline}
+header .tile.burger{display:none;width:44px;height:44px;border:0;background:transparent;color:var(--navy);border-radius:999px}
+header.menu .tile.burger{background:transparent;color:var(--li)}
+header .tile.burger svg{width:24px;height:24px}
+@media (max-width:1279px){
+  header{position:sticky;top:0;transition:transform .7s cubic-bezier(.22,.61,.36,1),box-shadow .5s ease}
+  header.hide{transform:translateY(-101%);transition:transform .45s ease-in,box-shadow .3s ease}
+  header .hbar{height:71px;min-height:71px}
+  header .nav{display:none}
+  header .hright{margin-left:16px}
+  header .tile.burger{display:inline-grid;order:2}
+  header.menu .nav{display:flex;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 18px 30px -18px rgba(14,30,49,.25);padding:8px var(--gut) 24px;font-size:17px}
+  header.menu .nav a{padding:14px 0;border-bottom:1px solid var(--line)}header.menu .nav a:last-child{border-bottom:0}
 }
-@media (max-width:600px){
-  /* telefon: logo z lewej, z prawej zielona słuchawka + menu (3 kreski) – jak na meetrowka.pl */
-  header .hbar{flex-direction:row;padding:0 var(--gut);gap:8px}
-  header .lockup{align-items:flex-start;margin:25.6px 0 0 2px}
-  header .lockup img{height:21px}
-  header .lockup .sub{font-size:7px;letter-spacing:.17em;width:146px;margin-top:4px;padding-top:4px}
-  header .hright{width:auto;margin-left:auto;gap:4px;justify-content:flex-end}
-  header .hright .lang{display:none}
-  header .hright .phone-big{width:40px;height:40px}
-  header .tile.burger{width:44px;height:44px;border:0;background:transparent;color:var(--navy);order:2;margin-right:-10px}
-  header.menu .tile.burger{background:transparent;color:var(--li)}
-  header .tile.burger svg{width:24px;height:24px}
-  header.menu .nav{padding:8px var(--gut) 24px;font-size:17px}
-  header.menu .nav a{padding:14px 0}
+@media (max-width:680px){
+  header .lockup img{height:32px}
+  header .lockup{transform:translateY(-6.8px)}
+  header .lockup .sub{left:1.9px;top:29px;width:146px;font-size:7px;letter-spacing:.17em;padding-top:3px}
+  header .hbar{gap:8px;padding:0 var(--gut)}
+  header .hlang{height:34px}header .hlang button{padding:0 9px;font-size:11.5px}
+  header .hright{margin-left:4px;gap:4px;width:auto}
+  header .phone-big{width:40px;height:40px;min-height:40px;padding:0;justify-content:center}
+  header .phone-big .t{display:none}
+  header .phone-big .ic{display:grid;width:40px;height:40px;background:none}
 }
 /* ===== STOPKA ujednolicona z meetrowka.pl: zdjęcie w tle, panel z lewej, ikony w prawym dolnym rogu ===== */
 footer.foot{position:relative;display:flex;min-height:560px;padding:0;color:#fff;background:#0E1E31;overflow:hidden;font-size:14px}
@@ -409,26 +424,52 @@ footer.foot .lockup img{height:26.2px}footer.foot .lockup .sub{font-size:8px;let
   .foot-icons--in{display:flex;position:static;margin-top:18px}
   .foot-tel{font-size:27px}
 }
-/* telefon: PL/EN wraca na górny pasek (obok słuchawki) */
-@media (max-width:600px){
-  header .hright .lang{display:flex;height:34px}
-  header .hright .lang button{padding:0 9px;font-size:11.5px}
-}</style>
+/* formularz kontaktowy w stopce (po prawej, w miejscu zdjęcia) */
+footer.foot{background:#0E1E31}
+.foot-panel{background:#12263D}
+.foot-form{flex:1;display:flex;align-items:center;justify-content:flex-end;padding:72px var(--gut) 72px 64px}
+.foot-form form{width:100%;max-width:560px;background:#fff;color:var(--text);border-radius:14px;padding:30px 32px 28px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.foot-form h3{font-family:var(--serif);font-weight:600;font-size:22px;color:var(--head);margin:0}
+.foot-form input,.foot-form textarea{font-weight:400}
+.foot-form .hint{margin:-6px 0 4px;font-size:13.5px;color:var(--muted)}
+footer.foot>.foot-icons{display:none}
+footer.foot .foot-icons--in{display:flex;position:static;margin-top:8px}
+@media (max-width:900px){.foot-form{padding:0 var(--gut) 40px;background:#12263D}.foot-form form{max-width:none;padding:24px 20px}}
+footer.foot .always{margin:-4px 0 6px;font-size:13.5px;color:#fff}
+/* ===== PL/EN – ta sama wysokość co przycisk z numerem i pierwotny niebieski; kolejność: menu · PL/EN · telefon ===== */
+header .nav{order:1;margin-left:auto}
+header .hlang{order:2;margin-left:36px;height:42px;border:1.5px solid #cfe0f3;box-sizing:border-box;font-size:13px;font-weight:600}
+header .hlang button{padding:0 15px;font-size:13px;font-weight:600;color:var(--li)}
+header .hlang button.on{background:var(--li);color:#fff}
+header .hlang button:not(.on):hover{background:#eef4fb}
+header .hright{order:3;margin-left:10px}
+@media (max-width:1279px){header .hlang{margin-left:auto}header .hright{margin-left:10px}}
+@media (max-width:680px){header .hlang{height:40px;margin-left:auto}header .hlang button{padding:0 10px;font-size:12px}header .hright{margin-left:6px}}
+/* telefon: PL/EN i słuchawka o 20% mniejsze, równe odstępy logo · PL/EN · słuchawka · menu */
+@media (max-width:680px){
+  header .hbar{justify-content:space-between;gap:0}
+  header .hright{display:contents}
+  header .lockup{order:0}header .hlang{order:1;margin:0;height:32px}header .phone-big{order:2}header .tile.burger{order:3}
+  header .hlang button{padding:0 8px;font-size:10px}
+  header .phone-big{width:32px;height:32px;min-height:32px}header .phone-big .ic{width:32px;height:32px}header .phone-big .ic svg{width:15px;height:15px}
+  header .tile.burger{width:24px;height:32px;margin:0;position:relative}header .tile.burger:after{content:"";position:absolute;inset:-6px -10px}
+}
+</style>
 </head>
 <body>
 
 <header>
   <div class="hbar">
     <a href="#" class="lockup" aria-label="MEETRÓWKA – specjalistycznie dla biznesu">
-      <img src="img/logo-oryginal-trim.png" alt="MEETRÓWKA">
+      <img src="img/logo-bordowe.png" alt="MEETRÓWKA" width="640" height="138">
       <span class="sub">specjalistycznie dla biznesu</span>
     </a>
+    <div class="lang hlang"><button data-l="pl" class="on">PL</button><button data-l="en">EN</button></div>
     <nav class="nav"><a href="#uslugi" data-pl="Usługi" data-en="Services"></a><a href="#o-firmie" data-pl="O firmie" data-en="About us"></a><a href="#kontakt" data-pl="Kontakt" data-en="Contact"></a>
     </nav>
     <div class="hright">
       <button class="tile burger" type="button" aria-label="Menu" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <a class="phone-big" href="tel:+48506294820"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="t">506 294 820</span></a>
-      <div class="lang"><button data-l="pl" class="on">PL</button><button data-l="en">EN</button></div>
     </div>
   </div>
 </header>
@@ -599,19 +640,27 @@ footer.foot .lockup img{height:26.2px}footer.foot .lockup .sub{font-size:8px;let
 </section>
 <div class="modal" id="modal"><div class="mbox"><button class="x" aria-label="×">×</button><div class="mimg" id="mimg"></div><div class="mtxt"><div class="yr" id="myr"></div><h3 id="mt"></h3><div class="firm" id="mfirm"></div><p id="md"></p></div></div></div>
 
-<!-- CONTACT -->
-<section class="contact" id="kontakt">
-  <div class="left">
-    <div class="eyebrow left" data-pl="Kontakt" data-en="Contact"></div>
-    <h2 data-pl="Zadzwoń" data-en="Call"></h2>
-    
-    <a class="bignum" href="tel:+48506294820"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><span>506 294 820</span></a><br>
+<!-- KONTAKT = STOPKA -->
+
+<footer class="foot" id="kontakt">
+  <div class="foot-panel">
+    <p class="foot-eyebrow" data-pl="Kontakt" data-en="Contact"></p>
+    <a class="foot-tel" href="tel:+48506294820">506 294 820</a>
     <div class="always"><i></i><span data-pl="Nie odebrałem? Zawsze oddzwaniam." data-en="Missed me? I always call back."></span></div>
-    <a class="cline" href="mailto:biznes.meetrowka@gmail.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>biznes.meetrowka@gmail.com</a>
-    <a class="cline" href="https://www.linkedin.com/in/lukasz-wilkowski/" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>LinkedIn · Łukasz Wilkowski</a>
-    <div class="cline"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-6 8-12a8 8 0 0 0-16 0c0 6 8 12 8 12z"/><circle cx="12" cy="10" r="3"/></svg><span data-pl="Trójmiasto i okolice" data-en="Tricity and surroundings"></span></div>
+    <a class="foot-mail" href="mailto:biznes.meetrowka@gmail.com">biznes.meetrowka@gmail.com</a>
+    <p class="foot-where" data-pl="Trójmiasto i okolice" data-en="Tricity and surroundings"></p>
+    <div class="foot-icons foot-icons--in">
+      <a class="ico" href="tel:+48506294820" title="506 294 820"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      <a class="ico" title="E-mail" href="mailto:biznes.meetrowka@gmail.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
+      <a class="ico" href="https://www.linkedin.com/in/lukasz-wilkowski/" target="_blank" rel="noopener" title="LinkedIn"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+    </div>
+    <a class="sis-btn" href="https://meetrowka.pl/" target="_blank" rel="noopener"><span class="t"><b data-pl="Odwiedź meetrowka.pl" data-en="Visit meetrowka.pl"></b><small data-pl="Dla klienta prywatnego" data-en="For private clients"></small></span><i>→</i></a>
+    <div class="foot-brand">
+      <a href="#" class="lockup"><img src="img/logo-oryginal-trim-biale.png" alt="MEETRÓWKA" loading="lazy"><span class="sub">specjalistycznie dla biznesu</span></a>
+    </div>
+    <p class="foot-legal">© 2026 Łukasz Wilkowski · MEETRÓWKA</p>
   </div>
-  <div class="right">
+  <div class="foot-form">
     <form id="f">
       <h3 data-pl="Napisz w kilku słowach" data-en="Write in a few words"></h3>
       <p class="hint" data-pl="Odpowiem w ciągu 24 godzin." data-en="I'll reply within 24 hours."></p>
@@ -628,26 +677,6 @@ footer.foot .lockup img{height:26.2px}footer.foot .lockup .sub{font-size:8px;let
       <button class="btn primary" type="submit" data-pl="Wyślij wiadomość" data-en="Send message"></button>
       <p class="fmsg" id="fmsg" role="status"></p>
     </form>
-  </div>
-</section>
-
-<footer class="foot">
-  <img class="foot-bg" src="img/hero-baner-pern.jpg" alt="" loading="lazy">
-  <div class="foot-panel">
-    <p class="foot-eyebrow" data-pl="Kontakt" data-en="Contact"></p>
-    <a class="foot-tel" href="tel:+48506294820">506 294 820</a>
-    <a class="foot-mail" href="mailto:biznes.meetrowka@gmail.com">biznes.meetrowka@gmail.com</a>
-    <p class="foot-where" data-pl="Gdańsk · Gdynia · Sopot i okolice" data-en="Gdańsk · Gdynia · Sopot and surroundings"></p>
-    <div class="foot-icons foot-icons--in">
-      <a class="ico" href="tel:+48506294820" title="506 294 820"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-      <a class="ico" title="E-mail" href="mailto:biznes.meetrowka@gmail.com"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
-      <a class="ico" href="https://www.linkedin.com/in/lukasz-wilkowski/" target="_blank" rel="noopener" title="LinkedIn"><svg class="i" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
-    </div>
-    <a class="sis-btn" href="https://meetrowka.pl/" target="_blank" rel="noopener"><span class="t"><b data-pl="Odwiedź meetrowka.pl" data-en="Visit meetrowka.pl"></b><small data-pl="Dla klienta prywatnego" data-en="For private clients"></small></span><i>→</i></a>
-    <div class="foot-brand">
-      <a href="#" class="lockup"><img src="img/logo-oryginal-trim-biale.png" alt="MEETRÓWKA" loading="lazy"><span class="sub">specjalistycznie dla biznesu</span></a>
-    </div>
-    <p class="foot-legal">© 2026 Łukasz Wilkowski · MEETRÓWKA</p>
   </div>
   <div class="foot-icons">
       <a class="ico" href="tel:+48506294820" title="506 294 820"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
@@ -709,7 +738,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dat
 setLang('pl');
 
 /* pasek na telefonie: chowa się przy przewijaniu w dół, wysuwa przy przewijaniu w górę */
-(()=>{const h=document.querySelector('header'),mq=matchMedia('(max-width:980px)');let last=scrollY,tick=false;
+(()=>{const h=document.querySelector('header'),mq=matchMedia('(max-width:1279px)');let last=scrollY,tick=false;
   addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const y=scrollY,d=y-last;
     if(!mq.matches||y<80){h.classList.remove('hide')}
     else if(d>6&&!h.classList.contains('menu')){h.classList.add('hide')}
