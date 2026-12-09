@@ -757,18 +757,18 @@ setLang('pl');
   h.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
   document.addEventListener('click',e=>{if(!h.contains(e.target))setMenu(false)});})();
 
-/* formularz – wysyłka prosto na biznes.meetrowka@gmail.com (FormSubmit) */
+/* formularz – wysyłka przez Formspree (formularz xoewjwej) na biznes.meetrowka@gmail.com */
 document.getElementById('f').onsubmit=async e=>{
   e.preventDefault();const f=e.target,btn=f.querySelector('button[type=submit]'),msg=document.getElementById('fmsg');
   const en=document.documentElement.lang==='en';
   if(f._honey.value)return;
   btn.disabled=true;const old=btn.innerHTML;btn.innerHTML=en?'Sending…':'Wysyłanie…';msg.className='fmsg';msg.textContent='';
   try{
-    const r=await fetch('https://formsubmit.co/ajax/biznes.meetrowka@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    const r=await fetch('https://formspree.io/f/xoewjwej',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({'Imię i nazwisko':f.n.value,'Firma':f.c.value,email:f.e.value,'Telefon':f.t.value,'Wiadomość':f.m.value,
-        _subject:'Zapytanie ze strony – '+(f.c.value||f.n.value),_template:'table',_captcha:'false'})});
+        _subject:'Zapytanie ze strony biznes.meetrowka.pl: '+(f.c.value||f.n.value)})});
     const j=await r.json().catch(()=>({}));
-    if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||r.status);
+    if(!r.ok||j.ok===false||j.errors)throw new Error((j.errors&&j.errors.map(x=>x.message).join(', '))||r.status);
     f.reset();msg.className='fmsg ok';msg.textContent=en?'Thank you! Your message has been sent – I will reply within 24 hours.':'Dziękuję! Wiadomość wysłana – odpowiem w ciągu 24 godzin.';
   }catch(err){
     msg.className='fmsg err';msg.innerHTML=en?'Sending failed. Please call <a href="tel:+48506294820">506 294 820</a> or write to <a href="mailto:biznes.meetrowka@gmail.com">biznes.meetrowka@gmail.com</a>.':'Nie udało się wysłać. Zadzwoń: <a href="tel:+48506294820">506 294 820</a> lub napisz: <a href="mailto:biznes.meetrowka@gmail.com">biznes.meetrowka@gmail.com</a>.';
