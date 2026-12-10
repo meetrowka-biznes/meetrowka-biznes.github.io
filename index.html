@@ -465,6 +465,9 @@ label .opt{font-weight:400;color:var(--muted)}
 /* oś czasu: domyślnie tylko obecne funkcje, reszta po rozwinięciu */
 .tl.zwin .tl-it:not(.now),.tl.zwin .tl-end.bot{display:none}
 .tl.zwin{padding-bottom:4px}
+.tl.zwin:before{bottom:70px}
+.tl.zwin:after{content:"";position:absolute;left:20px;bottom:0;width:2px;height:70px;background:linear-gradient(180deg,var(--navy),rgba(30,58,95,0))}
+@media (max-width:600px){.tl.zwin:after{left:13px}}
 .tl.otw .tl-it:not(.now),.tl.otw .tl-end.bot{animation:tlin .45s var(--ease) both}
 @keyframes tlin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .tl-more-wrap{text-align:center;margin-top:18px}
@@ -737,12 +740,12 @@ function carousel(root,autoMs){
   dots.onclick=e=>{if(e.target.dataset.k)go(+e.target.dataset.k)};
   root.querySelector('.arr.l').onclick=()=>go(idx-1);
   root.querySelector('.arr.r').onclick=()=>go(idx+1);
-  let timer;const start=()=>{clearInterval(timer);timer=setInterval(()=>go(idx+1),autoMs)};
+  let timer;const start=()=>{clearInterval(timer);if(autoMs)timer=setInterval(()=>go(idx+1),autoMs)};
   root.onmouseenter=()=>clearInterval(timer);root.onmouseleave=start;
   window.addEventListener('resize',paint);paint();start();
 }
 carousel(document.getElementById('qcar'),5000);
-carousel(document.getElementById('gcar'),3500);
+carousel(document.getElementById('gcar'),0); /* realizacje: bez automatycznego przewijania */
 
 const modal=document.getElementById('modal');
 gtrack.onclick=e=>{const s=e.target.closest('.slide');if(!s)return;const p=projects[+s.dataset.i];
