@@ -476,7 +476,19 @@ label .opt{font-weight:400;color:var(--muted)}
 .tl-more:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .tl-more svg{width:18px;height:18px;transition:transform .3s var(--ease)}
 .tl-more[aria-expanded=true] svg{transform:rotate(180deg)}
-</style>
+/* ===== PL/EN jako rozwijane menu: przezroczysty przycisk, ciemna lista po kliknięciu ===== */
+header .hlang.ldd{position:relative;border:0;border-radius:0;overflow:visible;background:none;display:flex;align-items:center}
+header .hlang.ldd .lcur{display:flex;align-items:center;gap:6px;height:100%;padding:0 6px;background:none;border:0;cursor:pointer;color:var(--li);font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.08em}
+header .hlang.ldd .lcur:hover{background:none;opacity:.75}
+header .hlang.ldd .lcur svg{width:12px;height:12px;transition:transform .2s}
+header .hlang.ldd.open .lcur svg{transform:rotate(180deg)}
+header .hlang.ldd .lmenu{position:absolute;top:calc(100% + 6px);left:50%;z-index:60;min-width:62px;padding:4px 0;display:flex;flex-direction:column;background:var(--navy);border-radius:6px;box-shadow:0 10px 28px rgba(14,30,49,.28);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .18s,transform .18s,visibility .18s}
+header .hlang.ldd.open .lmenu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+header .hlang.ldd .lmenu button{display:block;width:100%;padding:11px 18px;background:none;border:0;border-top:1px solid rgba(255,255,255,.09);cursor:pointer;color:#8FA6BF;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.08em;text-align:center}
+header .hlang.ldd .lmenu button:first-child{border-top:0}
+header .hlang.ldd .lmenu button.on{background:none;color:#9CC2EC}
+header .hlang.ldd .lmenu button:not(.on):hover{background:rgba(255,255,255,.06);color:#fff}
+@media (max-width:680px){header .hlang.ldd .lcur{font-size:12px;padding:0 4px}header .hlang.ldd .lmenu button{padding:10px 16px;font-size:12px}}</style>
 </head>
 <body>
 
@@ -486,7 +498,7 @@ label .opt{font-weight:400;color:var(--muted)}
       <img src="img/logo-bordowe.png" alt="MEETRÓWKA" width="640" height="138">
       <span class="sub">specjalistycznie dla biznesu</span>
     </a>
-    <div class="lang hlang"><button data-l="pl" class="on">PL</button><button data-l="en">EN</button></div>
+    <div class="lang hlang ldd"><button class="lcur" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Język / Language"><span class="lc">PL</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button><div class="lmenu" role="listbox"><button type="button" data-l="pl" class="on">PL</button><button type="button" data-l="en">EN</button></div></div>
     <nav class="nav"><a href="#uslugi" data-pl="Usługi" data-en="Services"></a><a href="#o-firmie" data-pl="O firmie" data-en="About us"></a><a href="#kontakt" data-pl="Kontakt" data-en="Contact"></a>
     </nav>
     <div class="hright">
@@ -759,9 +771,16 @@ function setLang(l){
   document.querySelectorAll('[data-'+l+']').forEach(e=>e.innerHTML=e.getAttribute('data-'+l));
   document.querySelectorAll('[data-ph-'+l+']').forEach(e=>e.placeholder=e.getAttribute('data-ph-'+l));
   document.querySelectorAll('[data-alt-'+l+']').forEach(e=>e.alt=e.getAttribute('data-alt-'+l));
-  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  document.querySelectorAll('.lang [data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  document.querySelectorAll('.lang .lc').forEach(c=>c.textContent=l.toUpperCase());
 }
-document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.querySelectorAll('.lang [data-l]').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);zamknijJezyk()});
+const ldd=document.querySelector('.ldd'),lcur=ldd.querySelector('.lcur');
+function zamknijJezyk(){ldd.classList.remove('open');lcur.setAttribute('aria-expanded','false')}
+lcur.onclick=e=>{e.stopPropagation();const o=ldd.classList.toggle('open');lcur.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>{if(!ldd.contains(e.target))zamknijJezyk()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')zamknijJezyk()});
+window.addEventListener('scroll',()=>{if(ldd.classList.contains('open'))zamknijJezyk()},{passive:true});
 setLang('pl');
 
 /* pasek na telefonie: chowa się przy przewijaniu w dół, wysuwa przy przewijaniu w górę */
